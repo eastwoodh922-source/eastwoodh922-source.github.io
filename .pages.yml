@@ -1,0 +1,23 @@
+content:
+  - name: currently
+    label: Currently
+    type: file
+    path: roles.json
+    fields:
+      - name: availability
+        label: Availability
+        type: string
+      - name: roles
+        label: My roles
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Community
+            type: string
+          - name: role
+            label: Role
+            type: string
+          - name: about
+            label: What you do there
+            type: string

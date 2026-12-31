@@ -1,0 +1,29 @@
+:root{--night:#0b1410;--pine:#14261c;--moss:#8fa67e;--fog:#d5ddd0}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font:17px/1.7 Nunito,system-ui,sans-serif;background:var(--night);color:var(--fog)}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;line-height:1.1;font-weight:600}
+h1{font-size:clamp(3.2rem,11vw,6.5rem)}
+h2{font-size:2.3rem;color:var(--moss);margin-bottom:14px}
+header{background:linear-gradient(#050a08,#2b4234);text-align:center;padding:24px 20px 0}
+nav a{color:var(--moss);margin:0 10px}
+h1{margin-top:80px}
+.trees{display:block;width:100%;height:150px;margin-top:40px;fill:var(--night)}
+.visits{text-align:center;padding:22px;color:var(--moss);font:600 1.7rem 'Cormorant Garamond',serif}
+section{max-width:680px;margin:auto;padding:48px 22px;border-top:1px solid var(--pine)}
+ul{padding-left:20px}
+li::marker{color:var(--moss)}
+.btn{display:inline-block;border:1px solid var(--moss);color:var(--fog);padding:12px 22px;text-decoration:none;margin-top:18px}
+.btn:hover{background:var(--pine)}
+footer{background:var(--pine);text-align:center;padding:30px}
+.small{min-height:0}.small h1{margin:40px 0 0;font-size:3rem}section{border:0;min-height:40vh}[aria-current]{color:var(--fog)}
+header{position:relative;overflow:hidden}
+header::before{content:"";position:absolute;right:9%;top:70px;width:80px;height:80px;border-radius:50%;background:#e9eedb;box-shadow:0 0 60px 20px #cfe0b855}
+header::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle,#e4f58a 2px,#e4f58a44 4px,transparent 7px) 0 0/190px 130px;animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{from{opacity:.15;transform:translateY(8px)}to{opacity:.7;transform:none}}
+@media (prefers-reduced-motion:reduce){header::after{animation:none}}
+.trees{background:linear-gradient(transparent,#8fa67e33)}
+.cards{display:grid;gap:14px}
+.cards div{background:var(--pine);border-left:3px solid var(--moss);padding:16px 20px}
+.cards h3{font:600 1.6rem 'Cormorant Garamond',serif;color:var(--moss)}
+@media(max-width:600px){header::before{width:44px;height:44px;top:55px}}

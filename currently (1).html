@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Currently | Harry Eastwood</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+<header>
+<nav><a href="/">Home</a><a href="/about">About me</a><a href="/work">What I do</a><a href="/currently" aria-current="page">Currently</a><a href="/hire">Hire me</a></nav>
+<div class="small"><h1>Currently</h1></div>
+<svg class="trees" viewBox="0 0 600 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 150V90L30 30L60 100L85 55L115 110L150 10L185 105L215 60L245 115L285 35L320 110L350 70L380 120L420 15L455 105L485 50L515 110L555 25L580 90L600 60V150Z"/></svg>
+</header>
+<section id="now">
+<div class="cards" id="roles">
+<div><h3>AriProducts</h3><p><strong>HR Manager</strong>. Leading HR, from recruitment to staff support.</p></div>
+</div>
+</section>
+<script>
+fetch('/roles.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+  const box=document.getElementById('roles');box.textContent='';
+  const add=(title,role,text)=>{
+    const c=document.createElement('div'),h=document.createElement('h3'),p=document.createElement('p'),b=document.createElement('strong');
+    h.textContent=title||'';b.textContent=role?role+'. ':'';p.append(b,text||'');c.append(h,p);box.append(c);
+  };
+  (d.roles||[]).forEach(x=>add(x.name,x.role,x.about));
+  if(d.availability)add('Availability','',d.availability);
+}).catch(()=>{});
+</script>
+<footer>harry@harryeastwood.uk</footer>
+</body>
+</html>
